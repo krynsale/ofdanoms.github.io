@@ -1,0 +1,78 @@
+<html>
+	<head>
+		<style>
+			#body {
+				background: rgb(255, 234, 179);
+			}
+			#tasks {
+				background: rgb(255, 244, 214);
+				height: 100%;
+				width: 100%;
+				border-top-style:dotted;
+				border-top-width: 3px;
+			}
+			#topBar {
+				height: 4%;
+				border-bottom-style: solid;
+				border-bottom-width: 3px;
+			}
+
+			.lowPriority {
+				background: rgba(224, 255, 214)
+			}
+			.mediumPriority {
+				background: rgba(252, 211, 134)
+			}
+			.highPriority {
+				background: rgba(252, 134, 134)
+			}
+			.removed {
+				background: white
+			}
+			.any {
+				background: white
+			}
+		</style>
+		<script src="script.js"></script>
+	</head>
+	<body id = "body">
+		<div id="topBar">
+			<a style="font-size:15px;">Task name:<input id="taskName" style="background: rgb(255, 244, 214); border-color: rgb(255, 234, 179)"></input></a>
+			
+			<select id="priority" onchange="changedPrio()">
+				<option value="low priority" selected class="lowPriority">Low Priority</option>
+				<option value="medium priority" class="mediumPriority">Medium Priority</option>
+				<option value="high priority" class="highPriority">High Priority</option>
+				<option value="remove" class="removed">Complete Task</option>
+			</select>
+			<button onclick="createTask(taskName.value, priority.value, hyperlink.value)" id="createTask" style="background: orange; border-color: darkorange;">Create Task</button>
+			<a>Hyperlink: <input id="hyperlink" style="background: lightblue; border-color: lightblue"></input></a>
+			<a>Pick random task of priority: </a>
+			<select id="randomPriority">
+				<option value="low priority" class="lowPriority">Low Priority</option>
+				<option value="medium priority" class="mediumPriority">Medium Priority</option>
+				<option value="high priority" class="highPriority" selected>High Priority</option>
+				<option value="any" class="any">Any Priority</option>
+			</select>
+			<button onclick="pickRandomTask(randomPriority.value)" style="background: lightgreen; border-color: darkgreen;">Pick Random Task</button><br>
+		</div>
+		<div id="tasks">
+			<div class="lowPriority">
+				<ul class="lowPriority" id="lowPrio">
+					<li>No low priority tasks</li>
+				</ul>
+			</div>
+			<div class="mediumPriority">
+				<ul class="mediumPriority" id="medPrio">
+					<li>No medium priority tasks</li>
+				</ul>
+			</div>
+			<div class="highPriority">
+				<ul class="highPriority" id="highPrio">
+					<li>No high priority tasks</li>
+				</ul>
+			</div>
+		</div>
+		
+	</body>
+</html>
